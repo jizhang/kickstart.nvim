@@ -1,4 +1,4 @@
-vim.keymap.set('x', '<leader>jd', function()
+local function strikethrough()
   local p1 = vim.fn.getpos('v')
   local p2 = vim.fn.getpos('.')
 
@@ -16,4 +16,14 @@ vim.keymap.set('x', '<leader>jd', function()
   lines[1] = '~~' .. lines[1]
   lines[#lines] = lines[#lines] .. '~~'
   vim.api.nvim_buf_set_text(0, sr, sc, er, ec, lines)
+
+  local esc = vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
+  vim.api.nvim_feedkeys(esc, "n", false)
+end
+
+vim.keymap.set({ 'n', 'x' }, '<leader>jd', function()
+  if vim.fn.mode() == 'n' then
+    vim.cmd.normal({ args = { "viw" }, bang = true })
+  end
+  strikethrough()
 end, { desc = 'Markdown: wrap selection in ~~strikethrough~~' })
