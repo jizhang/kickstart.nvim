@@ -755,13 +755,32 @@ do
     -- gopls = {},
     -- pyright = {},
     ty = {},
-    tsc = {},
     --
     -- Some languages (like rust) have entire language plugins that can be useful:
     --    https://github.com/mrcjkb/rustaceanvim
     --
     -- But for many setups, the LSP (`rust_analyzer`) will work just fine
     rust_analyzer = {},
+
+    -- https://github.com/vuejs/language-tools/wiki/Neovim
+    vtsls = {
+      settings = {
+        vtsls = {
+          tsserver = {
+            globalPlugins = {
+              {
+                name = '@vue/typescript-plugin',
+                location = vim.fn.stdpath('data') .. "/mason/packages/vue-language-server/node_modules/@vue/language-server",
+                languages = { 'vue' },
+                configNamespace = 'typescript',
+              }
+            },
+          },
+        },
+      },
+      filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
+    },
+    vue_ls = {},
 
     stylua = {}, -- Used to format Lua code
 
